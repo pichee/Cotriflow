@@ -189,10 +189,10 @@ export default function CaminhaoPage() {
     <div className="truck-page">
       <div className="page-head">
         <div>
-          <span className="eyebrow">OTIMIZAÇÃO COMBINATÓRIA • BUSCA TABU</span>
+          <span className="eyebrow">EXPEDIÇÃO &amp; LOGÍSTICA</span>
           <h1>Carregamento do Caminhão</h1>
           <p>
-            Empacotamento 2D via algoritmo <b>First Fit</b> + meta-heurística <b>Busca Tabu</b> ({largCam}×{altCam} = {totalCelulas} células, {totalCaixas} caixas somando {instancia?.soma_areas_caixas || 241} células).
+            Organização inteligente da carroceria ({largCam}×{altCam} = {totalCelulas} células disponíveis para {totalCaixas} caixas).
           </p>
         </div>
       </div>
@@ -203,17 +203,17 @@ export default function CaminhaoPage() {
       <form className="panel truck-controls" onSubmit={executarSimulacao}>
         <div className="truck-controls-grid">
           <label>
-            Método de Otimização
+            Estratégia de Carregamento
             <select value={metodo} onChange={e => setMetodo(e.target.value)}>
-              <option value="busca_tabu">Busca Tabu Calibrada (Completa)</option>
-              <option value="busca_tabu_basica">Busca Tabu Básica (Troca Completa)</option>
-              <option value="busca_aleatoria">Busca Aleatória (Referência)</option>
-              <option value="apenas_construtivo">Apenas Construtivo (Sem Busca)</option>
+              <option value="busca_tabu">Otimização Avançada (Recomendado)</option>
+              <option value="busca_tabu_basica">Otimização Padrão</option>
+              <option value="busca_aleatoria">Distribuição Aleatória</option>
+              <option value="apenas_construtivo">Ordem Direta (Sem Otimização)</option>
             </select>
           </label>
 
           <label>
-            Solução Inicial (Construtivo)
+            Ordem Inicial
             <select value={construtivo} onChange={e => setConstrutivo(e.target.value)} disabled={metodo === 'busca_aleatoria'}>
               {(instancia?.construtivos || []).map(c => (
                 <option key={c.id} value={c.id}>{c.nome}</option>
@@ -222,7 +222,7 @@ export default function CaminhaoPage() {
           </label>
 
           <label>
-            Duração Tabu (Tenure)
+            Memória de Restrição
             <input
               type="number"
               min="1"
@@ -234,7 +234,7 @@ export default function CaminhaoPage() {
           </label>
 
           <label>
-            Vizinhos / Iteração
+            Variações por Ciclo
             <input
               type="number"
               min="10"
@@ -246,16 +246,16 @@ export default function CaminhaoPage() {
           </label>
 
           <label>
-            Orçamento z(s)
+            Limite de Avaliações
             <select value={orcamento} onChange={e => setOrcamento(Number(e.target.value))}>
               <option value={5000}>5.000 avaliações (Rápido ~0.6s)</option>
               <option value={15000}>15.000 avaliações (Padrão ~1.7s)</option>
-              <option value={50000}>50.000 avaliações (Oficial PPI)</option>
+              <option value={50000}>50.000 avaliações (Máxima precisão)</option>
             </select>
           </label>
 
           <label>
-            Semente (1–30)
+            Semente
             <input
               type="number"
               min="1"
@@ -268,11 +268,11 @@ export default function CaminhaoPage() {
 
         <div className="truck-controls-footer">
           <span className="muted">
-            {resultado ? `${resultado.motivo_parada} em ${resultado.tempo_segundos}s` : 'Configure os parâmetros e execute a Busca Tabu.'}
+            {resultado ? `${resultado.motivo_parada} em ${resultado.tempo_segundos}s` : 'Configure os parâmetros e calcule o carregamento.'}
           </span>
           <button type="submit" className="primary" disabled={simulando}>
             <RefreshCw size={17} className={simulando ? 'spin' : ''} />
-            {simulando ? 'Executando Busca Tabu...' : 'Rodar Busca Tabu'}
+            {simulando ? 'Otimizando carga...' : 'Otimizar Carregamento'}
           </button>
         </div>
       </form>
@@ -335,7 +335,7 @@ export default function CaminhaoPage() {
             onClick={() => setAbaAtiva('carroceria')}
           >
             <Truck size={17} />
-            <span>Carroceria 2D & First Fit</span>
+            <span>Carroceria 2D</span>
           </button>
           <button
             type="button"
@@ -345,7 +345,7 @@ export default function CaminhaoPage() {
             onClick={() => setAbaAtiva('log')}
           >
             <TrendingUp size={17} />
-            <span>Evolução (ref vs inc) & Log</span>
+            <span>Evolução &amp; Histórico</span>
           </button>
           <button
             type="button"
@@ -355,7 +355,7 @@ export default function CaminhaoPage() {
             onClick={() => setAbaAtiva('exp')}
           >
             <Award size={17} />
-            <span>Experimento Oficial (30 Execuções)</span>
+            <span>Comparativo de Desempenho</span>
           </button>
         </div>
 
@@ -402,7 +402,7 @@ export default function CaminhaoPage() {
                     onClick={() => animando ? setAnimando(false) : iniciarAnimacao()}
                   >
                     {animando ? <Pause size={15} /> : <Play size={15} />}
-                    {animando ? 'Pausar' : 'Animar First Fit'}
+                    {animando ? 'Pausar' : 'Simular Carregamento'}
                   </button>
                   <button
                     type="button"
@@ -498,7 +498,7 @@ export default function CaminhaoPage() {
               {/* Permutação s = [...] + Caixas que sobraram fora */}
               <div className="truck-details-split">
                 <div className="perm-card">
-                  <h4>Permutação de Carregamento <code>s</code> (ordem enviada ao First Fit)</h4>
+                  <h4>Ordem de Carregamento das Caixas</h4>
                   <p className="muted small-note">
                     Passe o mouse em qualquer caixa para destacá-la na carroceria. Ícone <RotateCw size={12} style={{ verticalAlign: 'middle' }} /> indica caixa girada em 90°.
                   </p>
@@ -606,9 +606,9 @@ export default function CaminhaoPage() {
           <div className="panel truck-panel-body">
             <div className="panel-title">
               <div>
-                <h3>Comparativo Reprodutível — 30 Execuções (<code>sementes 1 a 30</code>, 50.000 avaliações)</h3>
+                <h3>Comparativo de Desempenho (30 Simulações)</h3>
                 <p>
-                  Resultados gerados exatamente pela função <code>experimento()</code> de <code>caminhao.py</code> para o Slide de Resultados.
+                  Distribuição dos níveis de aproveitamento da carroceria obtidos em bateria de testes.
                 </p>
               </div>
               {resumoExp?.melhor_permutacao_geral && (

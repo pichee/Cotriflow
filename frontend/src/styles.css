@@ -124,15 +124,14 @@ a {
 
 .brand-mark {
   display: grid;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   place-items: center;
-  color: #123926;
-  background: linear-gradient(145deg, #c9ed7d, var(--lime-500));
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 13px;
-  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.2), inset 0 1px rgba(255, 255, 255, 0.55);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.18), inset 0 1px rgba(255, 255, 255, 0.18);
 }
 
 .brand b {
@@ -1834,6 +1833,9 @@ th:last-child {
 }
 
 .exp-card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
   padding: 18px;
   background: #fafcfa;
   border: 1px solid #dfe8e0;
@@ -1842,24 +1844,37 @@ th:last-child {
 
 .exp-card-head {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   margin-block-end: 12px;
 }
 
+.exp-card-head > div {
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
 .exp-card-head h4 {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   font-size: 0.95rem;
   color: #1e3428;
 }
 
 .exp-card-head code {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   font-size: 0.75rem;
   color: #2f7d46;
   background: #eaf5ed;
-  padding: 2px 6px;
+  padding: 3px 7px;
   border-radius: 5px;
+}
+
+.exp-card-head .link-btn {
+  align-self: flex-end;
+  white-space: nowrap;
 }
 
 .exp-metrics-bar {

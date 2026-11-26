@@ -47,6 +47,19 @@ function Protected({ children }) {
   return localStorage.getItem('cotriflow_token') ? children : <Navigate to="/login" replace />
 }
 
+function BrandLogo() {
+  return (
+    <div className="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 48" width="38" height="29" fill="none">
+        <path d="M10 34C10 19.64 19.85 8 32 8C44.15 8 54 19.64 54 34H10Z" fill="#FFD41D" />
+        <path d="M25.5 34V29H21L26.5 11.5L31.5 29H27.5V34H25.5Z" fill="#187D3B" />
+        <path d="M36.5 34V29H32.5L38 11.5L43 29H38.5V34H36.5Z" fill="#187D3B" />
+        <path d="M6 31.5C15 39 34 39.5 58 32.5C47 41.5 22 44.5 6 31.5Z" fill="#1D8F44" />
+      </svg>
+    </div>
+  )
+}
+
 function Login() {
   const nav = useNavigate()
   const [email, setEmail] = useState('')
@@ -79,7 +92,7 @@ function Login() {
 
   return <div className="login-page">
     <div className="login-card">
-      <div className="brand brand-center"><div className="brand-mark">C</div><div><b>CotriFlow</b><span>Gestão agropecuária</span></div></div>
+      <div className="brand brand-center"><BrandLogo /><div><b>CotriFlow</b><span>Gestão agropecuária</span></div></div>
       <h1>Bem-vindo</h1>
       <p className="muted">Entre para acessar o sistema.</p>
       <form onSubmit={submit}>
@@ -115,7 +128,7 @@ function Layout({ children }) {
 
   return <div className="app-shell">
     <aside className={open ? 'sidebar open' : 'sidebar'}>
-      <div className="brand"><div className="brand-mark">C</div><div><b>CotriFlow</b><span>Gestão agropecuária</span></div><button className="icon mobile-close" onClick={()=>setOpen(false)}><X size={20}/></button></div>
+      <div className="brand"><BrandLogo /><div><b>CotriFlow</b><span>Gestão agropecuária</span></div><button className="icon mobile-close" onClick={()=>setOpen(false)}><X size={20}/></button></div>
       <nav>{links.map(([to,label,Icon])=><Link key={to} to={to} onClick={()=>setOpen(false)} className={loc.pathname===to?'active':''}><Icon size={19}/><span>{label}</span>{loc.pathname===to&&<ChevronRight size={16} className="nav-arrow"/>}</Link>)}</nav>
       <div className="sidebar-bottom">
         <div className="user-mini"><div className="avatar">{(user?.nome||'U').slice(0,1).toUpperCase()}</div><div><b>{user?.nome||'Usuário'}</b><span>{user?.tipo_usuario||user?.tipo||''}</span></div></div>
@@ -145,7 +158,7 @@ function Dashboard() {
     {linksQuick.map(([to,label,Icon])=><Link to={to} className="quick" key={to}><Icon/><span>{label}</span><ChevronRight/></Link>)}
   </div></div></>
 }
-const linksQuick=[['/clientes','Clientes',Users],['/propriedades','Propriedades',Building2],['/produtos','Produtos',Package],['/pedidos','Pedidos',ShoppingCart],['/caminhao','Caminhão (Busca Tabu)',Truck],['/predicoes','Predições (IA)',Sparkles]]
+const linksQuick=[['/clientes','Clientes',Users],['/propriedades','Propriedades',Building2],['/produtos','Produtos',Package],['/pedidos','Pedidos',ShoppingCart],['/caminhao','Caminhão',Truck],['/predicoes','Predições',Sparkles]]
 
 function Stat({icon:Icon,label,value,to}) { return <Link to={to} className="stat"><div className="stat-icon"><Icon size={22}/></div><div><span>{label}</span><strong>{value}</strong></div></Link> }
 
