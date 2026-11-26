@@ -5,6 +5,7 @@ import {
   Menu, Package, Settings, ShoppingCart, Sparkles, Truck, UserRound, Users, X
 } from 'lucide-react'
 import api from './api'
+import CaminhaoPage from './CaminhaoPage'
 import { isValidDocument, isValidEmail, normalizeDocument, normalizeEmail } from './validators'
 
 const resources = {
@@ -102,6 +103,7 @@ function Layout({ children }) {
     ['/propriedades', 'Propriedades', Building2],
     ['/produtos', 'Produtos', Package],
     ['/pedidos', 'Pedidos', ShoppingCart],
+    ['/caminhao', 'Caminhão', Truck],
     ['/predicoes', 'Predições', Sparkles],
   ]
   if (user?.tipo_usuario === 'ADMIN' || user?.tipo === 'ADMIN') links.push(['/usuarios','Usuários',UserRound])
@@ -143,7 +145,7 @@ function Dashboard() {
     {linksQuick.map(([to,label,Icon])=><Link to={to} className="quick" key={to}><Icon/><span>{label}</span><ChevronRight/></Link>)}
   </div></div></>
 }
-const linksQuick=[['/clientes','Clientes',Users],['/propriedades','Propriedades',Building2],['/produtos','Produtos',Package],['/pedidos','Pedidos',ShoppingCart]]
+const linksQuick=[['/clientes','Clientes',Users],['/propriedades','Propriedades',Building2],['/produtos','Produtos',Package],['/pedidos','Pedidos',ShoppingCart],['/caminhao','Caminhão (Busca Tabu)',Truck],['/predicoes','Predições (IA)',Sparkles]]
 
 function Stat({icon:Icon,label,value,to}) { return <Link to={to} className="stat"><div className="stat-icon"><Icon size={22}/></div><div><span>{label}</span><strong>{value}</strong></div></Link> }
 
@@ -438,6 +440,7 @@ function App() {
       <Route path="/produtos" element={<CrudPage kind="produtos"/>}/>
       <Route path="/usuarios" element={<CrudPage kind="usuarios"/>}/>
       <Route path="/predicoes" element={<CrudPage kind="predicoes"/>}/>
+      <Route path="/caminhao" element={<CaminhaoPage/>}/>
       <Route path="/pedidos" element={<Pedidos/>}/>
       <Route path="*" element={<Dashboard/>}/>
     </Routes></Layout></Protected>}/>

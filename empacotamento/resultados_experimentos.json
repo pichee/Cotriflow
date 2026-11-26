@@ -1,0 +1,281 @@
+{
+  "gerado_em": "2026-11-26 13:33:49",
+  "orcamento": 50000,
+  "sementes": "1 a 30 (fixas, idênticas ao experimento() de caminhao.py)",
+  "melhor_permutacao_geral": [
+    2,
+    10,
+    12,
+    14,
+    11,
+    5,
+    4,
+    21,
+    17,
+    7,
+    20,
+    23,
+    18,
+    8,
+    6,
+    16,
+    19,
+    15,
+    3,
+    22,
+    1,
+    13,
+    9
+  ],
+  "melhor_area_geral": 238,
+  "experimentos": [
+    {
+      "id": "busca_aleatoria",
+      "titulo": "Busca Aleatória (Referência Base)",
+      "chamada": "busca_aleatoria()",
+      "execucoes": 30,
+      "orcamento": 50000,
+      "melhor_area": 238,
+      "media_area": 234.5,
+      "min_area": 233,
+      "melhor_permutacao": [
+        2,
+        10,
+        12,
+        14,
+        11,
+        5,
+        4,
+        21,
+        17,
+        7,
+        20,
+        23,
+        18,
+        8,
+        6,
+        16,
+        19,
+        15,
+        3,
+        22,
+        1,
+        13,
+        9
+      ],
+      "tempo_total_s": 176.6,
+      "niveis": [
+        {
+          "nome": "💎 Diamante",
+          "execucoes": 0
+        },
+        {
+          "nome": "🥇 Ouro",
+          "execucoes": 1
+        },
+        {
+          "nome": "🥈 Prata",
+          "execucoes": 20
+        },
+        {
+          "nome": "🥉 Bronze",
+          "execucoes": 9
+        },
+        {
+          "nome": "🔩 Ferro",
+          "execucoes": 0
+        },
+        {
+          "nome": "🪵 Madeira",
+          "execucoes": 0
+        }
+      ]
+    },
+    {
+      "id": "busca_tabu_basica",
+      "titulo": "Busca Tabu Básica (Troca Completa, Tabu Fixo = 7)",
+      "chamada": "busca_tabu_basica(construtivo_aleatorio, 7)",
+      "execucoes": 30,
+      "orcamento": 50000,
+      "melhor_area": 238,
+      "media_area": 236.8,
+      "min_area": 235,
+      "melhor_permutacao": [
+        4,
+        1,
+        3,
+        17,
+        14,
+        6,
+        12,
+        13,
+        8,
+        19,
+        18,
+        22,
+        20,
+        21,
+        2,
+        16,
+        7,
+        11,
+        10,
+        5,
+        23,
+        15,
+        9
+      ],
+      "tempo_total_s": 153.7,
+      "niveis": [
+        {
+          "nome": "💎 Diamante",
+          "execucoes": 0
+        },
+        {
+          "nome": "🥇 Ouro",
+          "execucoes": 18
+        },
+        {
+          "nome": "🥈 Prata",
+          "execucoes": 12
+        },
+        {
+          "nome": "🥉 Bronze",
+          "execucoes": 0
+        },
+        {
+          "nome": "🔩 Ferro",
+          "execucoes": 0
+        },
+        {
+          "nome": "🪵 Madeira",
+          "execucoes": 0
+        }
+      ]
+    },
+    {
+      "id": "busca_tabu_aleatorio",
+      "titulo": "Busca Tabu Calibrada (Construtivo Aleatório)",
+      "chamada": "busca_tabu(construtivo_aleatorio, 7)",
+      "execucoes": 30,
+      "orcamento": 50000,
+      "melhor_area": 238,
+      "media_area": 237.9,
+      "min_area": 235,
+      "melhor_permutacao": [
+        16,
+        19,
+        10,
+        20,
+        21,
+        11,
+        6,
+        23,
+        17,
+        8,
+        7,
+        12,
+        3,
+        2,
+        18,
+        22,
+        4,
+        5,
+        1,
+        13,
+        14,
+        15,
+        9
+      ],
+      "tempo_total_s": 155.6,
+      "niveis": [
+        {
+          "nome": "💎 Diamante",
+          "execucoes": 0
+        },
+        {
+          "nome": "🥇 Ouro",
+          "execucoes": 29
+        },
+        {
+          "nome": "🥈 Prata",
+          "execucoes": 1
+        },
+        {
+          "nome": "🥉 Bronze",
+          "execucoes": 0
+        },
+        {
+          "nome": "🔩 Ferro",
+          "execucoes": 0
+        },
+        {
+          "nome": "🪵 Madeira",
+          "execucoes": 0
+        }
+      ]
+    },
+    {
+      "id": "busca_tabu_guloso",
+      "titulo": "Busca Tabu Calibrada (Guloso Maior Área + Restart)",
+      "chamada": "busca_tabu(construtivo_guloso_maior_area, 7)",
+      "execucoes": 30,
+      "orcamento": 50000,
+      "melhor_area": 238,
+      "media_area": 238.0,
+      "min_area": 238,
+      "melhor_permutacao": [
+        20,
+        21,
+        23,
+        15,
+        14,
+        8,
+        10,
+        11,
+        17,
+        2,
+        22,
+        12,
+        19,
+        6,
+        13,
+        3,
+        18,
+        5,
+        7,
+        4,
+        1,
+        16,
+        9
+      ],
+      "tempo_total_s": 175.4,
+      "niveis": [
+        {
+          "nome": "💎 Diamante",
+          "execucoes": 0
+        },
+        {
+          "nome": "🥇 Ouro",
+          "execucoes": 30
+        },
+        {
+          "nome": "🥈 Prata",
+          "execucoes": 0
+        },
+        {
+          "nome": "🥉 Bronze",
+          "execucoes": 0
+        },
+        {
+          "nome": "🔩 Ferro",
+          "execucoes": 0
+        },
+        {
+          "nome": "🪵 Madeira",
+          "execucoes": 0
+        }
+      ]
+    }
+  ]
+}
