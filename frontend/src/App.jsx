@@ -5,7 +5,6 @@ import {
   Menu, Package, Settings, ShoppingCart, Sparkles, Truck, UserRound, Users, X
 } from 'lucide-react'
 import api from './api'
-import CaminhaoPage from './CaminhaoPage'
 import { isValidDocument, isValidEmail, normalizeDocument, normalizeEmail } from './validators'
 
 const resources = {
@@ -116,7 +115,6 @@ function Layout({ children }) {
     ['/propriedades', 'Propriedades', Building2],
     ['/produtos', 'Produtos', Package],
     ['/pedidos', 'Pedidos', ShoppingCart],
-    ['/caminhao', 'Caminhão', Truck],
     ['/predicoes', 'Predições', Sparkles],
   ]
   if (user?.tipo_usuario === 'ADMIN' || user?.tipo === 'ADMIN') links.push(['/usuarios','Usuários',UserRound])
@@ -128,7 +126,7 @@ function Layout({ children }) {
 
   return <div className="app-shell">
     <aside className={open ? 'sidebar open' : 'sidebar'}>
-      <div className="brand"><BrandLogo /><div><b>CotriFlow</b><span>Gestão agropecuária</span></div><button className="icon mobile-close" onClick={()=>setOpen(false)}><X size={20}/></button></div>
+      <div className="brand"><Link to="/" className="brand-link" onClick={()=>setOpen(false)}><BrandLogo /><div><b>CotriFlow</b><span>Gestão agropecuária</span></div></Link><button className="icon mobile-close" onClick={()=>setOpen(false)}><X size={20}/></button></div>
       <nav>{links.map(([to,label,Icon])=><Link key={to} to={to} onClick={()=>setOpen(false)} className={loc.pathname===to?'active':''}><Icon size={19}/><span>{label}</span>{loc.pathname===to&&<ChevronRight size={16} className="nav-arrow"/>}</Link>)}</nav>
       <div className="sidebar-bottom">
         <div className="user-mini"><div className="avatar">{(user?.nome||'U').slice(0,1).toUpperCase()}</div><div><b>{user?.nome||'Usuário'}</b><span>{user?.tipo_usuario||user?.tipo||''}</span></div></div>
@@ -158,7 +156,7 @@ function Dashboard() {
     {linksQuick.map(([to,label,Icon])=><Link to={to} className="quick" key={to}><Icon/><span>{label}</span><ChevronRight/></Link>)}
   </div></div></>
 }
-const linksQuick=[['/clientes','Clientes',Users],['/propriedades','Propriedades',Building2],['/produtos','Produtos',Package],['/pedidos','Pedidos',ShoppingCart],['/caminhao','Caminhão',Truck],['/predicoes','Predições',Sparkles]]
+const linksQuick=[['/clientes','Clientes',Users],['/propriedades','Propriedades',Building2],['/produtos','Produtos',Package],['/pedidos','Pedidos',ShoppingCart],['/predicoes','Predições',Sparkles]]
 
 function Stat({icon:Icon,label,value,to}) { return <Link to={to} className="stat"><div className="stat-icon"><Icon size={22}/></div><div><span>{label}</span><strong>{value}</strong></div></Link> }
 
@@ -453,7 +451,6 @@ function App() {
       <Route path="/produtos" element={<CrudPage kind="produtos"/>}/>
       <Route path="/usuarios" element={<CrudPage kind="usuarios"/>}/>
       <Route path="/predicoes" element={<CrudPage kind="predicoes"/>}/>
-      <Route path="/caminhao" element={<CaminhaoPage/>}/>
       <Route path="/pedidos" element={<Pedidos/>}/>
       <Route path="*" element={<Dashboard/>}/>
     </Routes></Layout></Protected>}/>
