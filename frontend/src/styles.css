@@ -98,6 +98,12 @@ a {
     linear-gradient(165deg, var(--forest-800) 0%, var(--forest-900) 46%, var(--forest-950) 100%);
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 14px 0 38px rgba(11, 47, 34, 0.12);
+  transition: transform 240ms ease, box-shadow 240ms ease;
+}
+
+.sidebar.collapsed {
+  transform: translateX(-100%);
+  box-shadow: none;
 }
 
 .sidebar::after {
@@ -126,9 +132,29 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-inline-size: 0;
   text-decoration: none;
   color: inherit;
   cursor: pointer;
+}
+
+.sidebar-collapse-btn {
+  display: grid;
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  margin-inline-start: auto;
+  flex: 0 0 auto;
+  place-items: center;
+  color: rgba(238, 248, 239, 0.78);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+}
+
+.sidebar-collapse-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
 .brand-mark {
@@ -274,6 +300,35 @@ a {
 .main {
   min-height: 100vh;
   margin-left: 268px;
+  transition: margin-left 240ms ease;
+}
+
+.main.expanded {
+  margin-left: 0;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sidebar-open-btn {
+  display: grid;
+  min-inline-size: 40px;
+  min-block-size: 40px;
+  place-items: center;
+  color: #264333;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  box-shadow: 0 4px 12px rgba(24, 60, 38, 0.06);
+}
+
+.sidebar-open-btn:hover {
+  color: var(--green-600);
+  background: #f4f9f4;
+  border-color: #bfd3c1;
 }
 
 .topbar {
@@ -942,16 +997,7 @@ th:last-child {
   backdrop-filter: blur(14px);
 }
 
-.login-card .brand-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
-}
-
-.brand-mark {
+.login-card .brand-mark {
   width: 48px;
   height: 48px;
 }
@@ -1009,6 +1055,11 @@ th:last-child {
 
   .sidebar.open {
     transform: translateX(0);
+  }
+
+  .sidebar-collapse-btn,
+  .sidebar-open-btn {
+    display: none;
   }
 
   .main {

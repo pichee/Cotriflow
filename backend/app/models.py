@@ -125,6 +125,6 @@ class Predicao(Base):
     quantidade_kg: Mapped[float | None] = mapped_column(Float)
     data_compra: Mapped[datetime] = mapped_column(DateTime, nullable=False, index=True)
     dias_previstos: Mapped[int | None] = mapped_column(Integer)
-    data_previsao: Mapped[datetime] = mapped_column(DateTime, nullable=False, index=True)
+    data_previsao: Mapped[datetime | None] = mapped_column(DateTime, nullable=True, index=True)
     data_real: Mapped[datetime | None] = mapped_column(DateTime)
     observacao: Mapped[str | None] = mapped_column(Text)

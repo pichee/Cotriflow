@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import {
   BarChart3, Boxes, Building2, ChevronRight, ClipboardList, LogOut,
-  Menu, Package, Settings, ShoppingCart, Sparkles, Truck, UserRound, Users, X
+  Menu, Package, PanelLeftClose, PanelLeftOpen, Settings, ShoppingCart, Sparkles, Truck, UserRound, Users, X
 } from 'lucide-react'
 import api from './api'
 import { isValidDocument, isValidEmail, normalizeDocument, normalizeEmail } from './validators'
@@ -109,6 +109,7 @@ function Layout({ children }) {
   const nav = useNavigate()
   const user = getUser()
   const [open, setOpen] = useState(false)
+  const [collapsed, setCollapsed] = useState(false)
   const links = [
     ['/', 'Dashboard', BarChart3],
     ['/clientes', 'Clientes', Users],
@@ -125,16 +126,51 @@ function Layout({ children }) {
   }
 
   return <div className="app-shell">
-    <aside className={open ? 'sidebar open' : 'sidebar'}>
-      <div className="brand"><Link to="/" className="brand-link" onClick={()=>setOpen(false)}><BrandLogo /><div><b>CotriFlow</b><span>Gestão agropecuária</span></div></Link><button className="icon mobile-close" onClick={()=>setOpen(false)}><X size={20}/></button></div>
-      <nav>{links.map(([to,label,Icon])=><Link key={to} to={to} onClick={()=>setOpen(false)} className={loc.pathname===to?'active':''}><Icon size={19}/><span>{label}</span>{loc.pathname===to&&<ChevronRight size={16} className="nav-arrow"/>}</Link>)}</nav>
+    <aside
+      className={`sidebar${open ? ' open' : ''}${collapsed ? ' collapsed' : ''}`}
+      {...(collapsed && !open ? { inert: '' } : {})}
+    >
+      <div className="brand">
+        <Link to="/" className="brand-link" onClick={()=>setOpen(false)}>
+          <BrandLogo />
+          <div><b>CotriFlow</b><span>Gestão agropecuária</span></div>
+        </Link>
+        <button
+          type="button"
+          className="icon sidebar-collapse-btn"
+          onClick={()=>setCollapsed(true)}
+          aria-expanded={!collapsed}
+          aria-label="Menu lateral"
+        >
+          <PanelLeftClose size={19} aria-hidden="true" />
+        </button>
+        <button type="button" className="icon mobile-close" onClick={()=>setOpen(false)} aria-label="Fechar menu"><X size={20} aria-hidden="true"/></button>
+      </div>
+      <nav aria-label="Principal">{links.map(([to,label,Icon])=><Link key={to} to={to} onClick={()=>setOpen(false)} className={loc.pathname===to?'active':''}><Icon size={19} aria-hidden="true"/><span>{label}</span>{loc.pathname===to&&<ChevronRight size={16} className="nav-arrow" aria-hidden="true"/>}</Link>)}</nav>
       <div className="sidebar-bottom">
         <div className="user-mini"><div className="avatar">{(user?.nome||'U').slice(0,1).toUpperCase()}</div><div><b>{user?.nome||'Usuário'}</b><span>{user?.tipo_usuario||user?.tipo||''}</span></div></div>
-        <button className="logout" onClick={logout}><LogOut size={18}/> Sair</button>
+        <button type="button" className="logout" onClick={logout}><LogOut size={18} aria-hidden="true"/> Sair</button>
       </div>
     </aside>
-    <main className="main">
-      <header className="topbar"><button className="icon mobile-menu" onClick={()=>setOpen(true)}><Menu/></button><div><span className="eyebrow">COTRIFLOW</span><h2>{links.find(x=>x[0]===loc.pathname)?.[1] || 'CotriFlow'}</h2></div><div className="top-user">{user?.nome||'Usuário'}</div></header>
+    <main className={collapsed ? 'main expanded' : 'main'}>
+      <header className="topbar">
+        <div className="topbar-left">
+          <button type="button" className="icon mobile-menu" onClick={()=>setOpen(true)} aria-label="Menu lateral"><Menu aria-hidden="true"/></button>
+          {collapsed && (
+            <button
+              type="button"
+              className="icon sidebar-open-btn"
+              onClick={()=>setCollapsed(false)}
+              aria-expanded={!collapsed}
+              aria-label="Menu lateral"
+            >
+              <PanelLeftOpen size={19} aria-hidden="true" />
+            </button>
+          )}
+          <div><span className="eyebrow">COTRIFLOW</span><h2>{links.find(x=>x[0]===loc.pathname)?.[1] || 'CotriFlow'}</h2></div>
+        </div>
+        <div className="top-user">{user?.nome||'Usuário'}</div>
+      </header>
       <div className="content">{children}</div>
     </main>
   </div>

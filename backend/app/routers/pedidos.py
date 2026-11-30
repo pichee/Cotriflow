@@ -4,8 +4,10 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session, joinedload
 from ..database import get_db
 from ..dependencies import current_user
-from ..models import Cliente, Pedido, Produto, Usuario, pedido_produto
+from ..features import normalizar_racao
+from ..models import Cliente, Pedido, Predicao, Produto, Usuario, pedido_produto
 from ..schemas import PedidoCreate, PedidoOut, PedidoProdutoOut, PedidoUpdate
+from .predicoes import sincronizar_datas_reais_cliente
 
 router = APIRouter(prefix="/pedidos", tags=["Pedidos"])
 
@@ -94,6 +96,22 @@ def list_all(_: Usuario = Depends(current_user), db: Session = Depends(get_db)):
     return serialize_many(pedidos, db)
 
 
+def _codigo_cliente(cliente: Cliente) -> str:
+    nome = (cliente.nome or "").strip()
+    if " - " in nome:
+        return nome.split(" - ", 1)[0].strip()
+    return nome
+
+
+def _animal_do_pedido(items, db: Session) -> str | None:
+    if not items:
+        return None
+    primeiro = db.get(Produto, items[0].id_produto)
+    if not primeiro or not primeiro.tipo:
+        return None
+    return normalizar_racao(primeiro.tipo) or primeiro.tipo
+
+
 @router.post("", response_model=PedidoOut, status_code=201)
 def create(data: PedidoCreate, _: Usuario = Depends(current_user), db: Session = Depends(get_db)):
     cliente = db.get(Cliente, data.id_cliente)
@@ -103,6 +121,22 @@ def create(data: PedidoCreate, _: Usuario = Depends(current_user), db: Session =
     db.add(obj)
     db.flush()
     set_products(obj, data.produtos, db)
+
+    # Registra a compra em Predições aguardando o cálculo agendado de sábado às 00:00
+    pred = Predicao(
+        cliente=_codigo_cliente(cliente),
+        animal=_animal_do_pedido(data.produtos, db),
+        quantidade_kg=obj.peso_total,
+        data_compra=obj.data,
+        dias_previstos=None,
+        data_previsao=None,
+        data_real=None,
+        observacao="Aguardando predição agendada (sábado 00:00).",
+    )
+    db.add(pred)
+    db.flush()
+    sincronizar_datas_reais_cliente(db, pred.cliente)
+
     db.commit()
     db.refresh(obj)
     return serialize(obj, db)

@@ -1,11 +1,29 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from .agendador import agendador
 from .config import settings
 from .database import init_db
 from .routers import auth, usuarios, clientes, propriedades, produtos, pedidos, predicoes
 
 init_db()
-app = FastAPI(title="CotriFlow API", version="1.0.0", description="API de gestão para agropecuária CotriFlow")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    agendador.iniciar()
+    try:
+        yield
+    finally:
+        agendador.parar()
+
+
+app = FastAPI(
+    title="CotriFlow API",
+    version="1.0.0",
+    description="API de gestão para agropecuária CotriFlow",
+    lifespan=lifespan,
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_list,

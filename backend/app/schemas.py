@@ -153,7 +153,7 @@ class PredicaoBase(BaseModel):
     quantidade_kg: float | None = None
     data_compra: datetime
     dias_previstos: int | None = None
-    data_previsao: datetime
+    data_previsao: datetime | None = None
     data_real: datetime | None = None
     observacao: str | None = None
 
